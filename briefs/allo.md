@@ -58,3 +58,7 @@ Check only the items that fit your persona language and budget; say NOT CHECKED 
 
 ## If adding to the cart leaves the store page (11/29)
 If tapping an add-to-cart button opens any other screen (role choice, login, another page), write ONE line in the report: store name, the exact text on the button you tapped, the screen number before and after, and the address or page title shown after the tap if it is visible. Then press Back once and try the same button a second time, and say whether the result was the same.
+
+## Fix verification (11/30, build #751) — add these two to the "Fix verification" section, FIXED / NOT FIXED / NOT CHECKED, one line each
+9. (vi persona; others say NOT CHECKED) Store page, Share button: write the exact share title and description text shown in the share panel or in the system share sheet preview. Expected: Vietnamese (the shop name may stay Korean in brackets), no English, no leftover Korean sentence. If the system sheet shows no preview text, say so.
+10. (all personas) Open any store page from the home list and take a screenshot as early as possible while it is still loading. Write the exact page title / header text shown at that moment. Expected: it is in the screen language you selected, not English (for example not "Korean fried chicken restaurant" in a Vietnamese, Japanese or Chinese UI). If the page has already loaded by the first screenshot, say NOT CHECKED.
