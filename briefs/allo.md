@@ -38,3 +38,20 @@ In addition to every item required by `AGENT_BRIEF.md`, report mixed languages, 
 ## Priority checks (11/26, keep even if over budget)
 - On the 옴쎄 (Omsse, Daegu) page, scroll to the location section and use its Google Maps action once; just confirm the map opens. 🔴 The place card showing the host building name `한국업사이클센터` (Korea Upcycle Center) is EXPECTED — Omsse is a tenant inside that centre. Do NOT report it as a defect.
 - On the 하르당 수영역점 page, scroll to the menu and report whether it loads or stays on a loading state.
+
+## Fix verification (11/29, build #748 — report each as FIXED / NOT FIXED / NOT CHECKED, one line each, in a section named "Fix verification")
+Check only the items that fit your persona language and budget; say NOT CHECKED for the rest.
+1. Home: below "order now" there is a separate "closed / not yet open" block, and the "order now" block lists only shops that are open now.
+2. Order-type store page (Kyochon Sinjurye, Yongho 2): tapping a menu photo or menu name opens the photo large. A menu with no photo does nothing (expected).
+3. (ja and en personas) On Seondeok, Seeyard or Git-tteul: the "how to get there" text folds after 4 lines and expands with "もっと見る" / "More".
+4. Language list: order and labels are the same on the home and store screens (한국어, 繁體中文, 简体中文, English, Tiếng Việt, 日本語), and "言語 / Language" does not appear twice.
+5. (ja persona) Store list: the intro line under each store has no English; a store without a translation has no intro line.
+6. (ja persona) Minhwari page (`/ops/guide/minhwari-cheongsapo/o?lang=ja`): tab title and share title contain no English.
+7. (ja and en personas) Community news list: no untranslated articles in the list. A Korean word left in one Japanese home-news headline is a known sheet-translation issue being handled separately: do not report it.
+8. The route recommendation page (`/ops/route`) is switched off, so a 404 there is expected.
+
+## Expected by design — do NOT report as defects (HQ 11/28)
+- The app showing a dark theme on a light-theme device.
+- Two Kyochon stores (Sinjurye, Yongho 2) both showing the same number of menu items, when the shop names and addresses differ.
+- The Dayripple diary promo card in the home footer.
+- The Omsse place card naming `한국업사이클센터`.
