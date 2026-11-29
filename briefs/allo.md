@@ -55,3 +55,6 @@ Check only the items that fit your persona language and budget; say NOT CHECKED 
 - Two Kyochon stores (Sinjurye, Yongho 2) both showing the same number of menu items, when the shop names and addresses differ.
 - The Dayripple diary promo card in the home footer.
 - The Omsse place card naming `한국업사이클센터`.
+
+## If adding to the cart leaves the store page (11/29)
+If tapping an add-to-cart button opens any other screen (role choice, login, another page), write ONE line in the report: store name, the exact text on the button you tapped, the screen number before and after, and the address or page title shown after the tap if it is visible. Then press Back once and try the same button a second time, and say whether the result was the same.
