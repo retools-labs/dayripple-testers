@@ -71,3 +71,10 @@ If tapping an add-to-cart button opens any other screen (role choice, login, ano
 15. (all personas) The floating consult button is a little smaller than before and its label stays on ONE line; say whether it still covers the search field or card text.
 16. (vi persona) Bottom tab label is the same on the home and store pages (it was "Đăng nhập" on home and "Tài khoản" on store pages), and the discount chip wording on the store page reads naturally in Vietnamese (for example "1 con gà+ 5%" with a space and no English).
 17. (all personas) Hardang Suyeong (하르당 수영역점) menu: if the first load shows an error, a retry or a fallback shows the menu without an unhandled error screen; otherwise say it loaded normally.
+
+## Fix verification (12/1, build #763) — add to the "Fix verification" section, FIXED / NOT FIXED / NOT CHECKED, one line each
+18. (en persona only; others say NOT CHECKED) Switch the language to 한국어 and open the owner lounge (사장님 라운지) page if it is reachable without logging in (do not sign in or register). The studio strip (스튜디오 띠) should have a DARK background now; write what colour you saw. If you cannot reach the page without logging in, say NOT CHECKED. Switch the language back afterwards.
+19. (all personas) Home "benefits" card (the card about offers/discounts): the floating consult button no longer covers the card text. Scroll so the card is fully visible and say whether any word is hidden behind the button.
+20. (all personas) Open a store page and take a screenshot right after tapping, while the menu is still loading: a "준비 중" style placeholder (in the screen language, e.g. "Preparing" wording) should be shown in the menu area instead of a blank space. Write the exact text, or NOT CHECKED if the menu had already loaded.
+21. (zh-CN persona; others NOT CHECKED) The map button text on the store page reads exactly 「在 Google 地图查看」. Write what the button says.
+22. (all personas, share panel) Share description text ends without a trailing " · " (a dot with spaces). If any preview or panel text is visible, say whether it ends with " · "; otherwise NOT CHECKED.
