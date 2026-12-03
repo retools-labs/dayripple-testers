@@ -13,6 +13,11 @@ Allo Shell contains **All.Lo**, a web service for travellers to find and order f
 - After the keyboard closes, or after the screen re-lays out (language switch, banner folding, page load), wait about 1 second and take a fresh screenshot before the next tap.
 - If a tap opens an unexpected screen, repeat once after scrolling the button fully into view; report it as a bug only if it still happens with the button fully visible.
 
+## Extra notes to record when these two things happen (HQ 12/3)
+
+- **A shop card or button does not respond to a tap (for example a Home card that will not open after the button is fully visible and you waited 1 second).** Before you give up or retry, record as much of this as your tools allow: the element's link target (href) and its on-screen rectangle from the UI dump, what element is actually at the tap point (if the dump shows another element on top, name it), and the lines from `adb logcat` that appeared around the tap (any `chromium` / console / `AlloShell` / `AlloGuard` lines). Then say how many taps you tried and how you waited.
+- **Back is pressed after the Share panel and you land on Home.** Say whether the share screen you saw was the Android SYSTEM share sheet or the Allo in-app panel, and WHEN you pressed Back: right after tapping Copy link (toast still showing), or after the panel had already closed. Also say which store you were on and whether the cart still held its item.
+
 ## Never submit anything
 
 - Do not press these final buttons: ko `주문하기`, `등록`, `신청하기`; zh-TW `送出訂單`, `送出`, `申請`; zh-CN `提交订单`, `提交`, `申请`; en `Place order`, `Post review`, `Apply`; ja `注文する`, `送信`, `申込`; vi `Gửi đơn hàng`, `Đăng`, `Đăng ký`.
