@@ -6,6 +6,13 @@ Follow `AGENT_BRIEF.md` exactly: use only its listed tools, take and inspect a s
 
 Allo Shell contains **All.Lo**, a web service for travellers to find and order from shops in Busan. Test translation, layout, navigation, changing languages, and viewing maps. Play the persona assigned in `personas.json` honestly.
 
+## How to tap and how to start (HQ 12/3)
+
+- Before the very first screenshot, start from a clean state: run `adb shell pm clear kr.retools.alloshell` and then launch the app, so the analytics consent banner behaves as on a brand-new phone (an already-answered banner never shows again). If the command is refused, say so in the report and carry on.
+- Before you tap a button, scroll until the button is FULLY visible on screen: not half hidden behind the bottom tab bar, the cart bar, the consent bar or the on-screen keyboard. Never tap the centre of a button that is partly covered, because the tap can land on the bar in front of it (this caused false "+ opens the sign-in screen" and "search tap opens Community" reports on 12/3).
+- After the keyboard closes, or after the screen re-lays out (language switch, banner folding, page load), wait about 1 second and take a fresh screenshot before the next tap.
+- If a tap opens an unexpected screen, repeat once after scrolling the button fully into view; report it as a bug only if it still happens with the button fully visible.
+
 ## Never submit anything
 
 - Do not press these final buttons: ko `주문하기`, `등록`, `신청하기`; zh-TW `送出訂單`, `送出`, `申請`; zh-CN `提交订单`, `提交`, `申请`; en `Place order`, `Post review`, `Apply`; ja `注文する`, `送信`, `申込`; vi `Gửi đơn hàng`, `Đăng`, `Đăng ký`.
@@ -55,6 +62,7 @@ Check only the items that fit your persona language and budget; say NOT CHECKED 
 - Two Kyochon stores (Sinjurye, Yongho 2) both showing the same number of menu items, when the shop names and addresses differ.
 - The Dayripple diary promo card in the home footer.
 - The Omsse place card naming `한국업사이클센터`.
+- On first open of a page (before scrolling about 80 px or about 6 seconds), the analytics consent bar shows in its first two-button stage and may cover the lower part of a card (for example the menu card). Do not report that as a defect; report only if it stays expanded after the fold time or after scrolling.
 
 ## If adding to the cart leaves the store page (11/29)
 If tapping an add-to-cart button opens any other screen (role choice, login, another page), write ONE line in the report: store name, the exact text on the button you tapped, the screen number before and after, and the address or page title shown after the tap if it is visible. Then press Back once and try the same button a second time, and say whether the result was the same.
