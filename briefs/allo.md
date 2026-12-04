@@ -119,3 +119,7 @@ If tapping an add-to-cart button opens any other screen (role choice, login, ano
 
 ## Fix verification (12/3, banner tap check) — add to the "Fix verification" section, one line each
 40. (ja and zh-TW personas; others NOT CHECKED) Analytics consent banner buttons: when the banner is visible, TAP its close button once (統計をオフ / 關閉統計, the "turn off statistics" button, not the agree button). Write whether the banner closed on that first tap, and on which screen (Home or a store page). Also say whether the button was visible above the bottom tab bar before you tapped.
+
+## Fix verification (12/4, build #808) — add to the "Fix verification" section, FIXED / NOT FIXED / NOT CHECKED, one line each
+41. (all personas) Kyochon Sinjurye → Share → the in-app share panel → tap Copy link → WAIT about 2 seconds (the "link copied" toast may still be showing) → press Back ONCE. Expected: only the panel closes (or nothing changes) and you stay on the store page. FAIL if you land on Home. Say where you landed, how long you waited, and whether the cart still held its item. Then repeat once with a wait of about 7 seconds (toast gone).
+42. (all personas) Add an item to the cart once, then a second time (tap the item's add button / stepper plus). After EACH add, take a screenshot and say whether the analytics consent bar covers the "+" button, the price or the stepper of any menu item, and whether the bar is expanded (two buttons) or compact (one line).
