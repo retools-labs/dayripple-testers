@@ -18,6 +18,13 @@ Allo Shell contains **All.Lo**, a web service for travellers to find and order f
 - **A shop card or button does not respond to a tap (for example a Home card that will not open after the button is fully visible and you waited 1 second).** Before you give up or retry, record as much of this as your tools allow: the element's link target (href) and its on-screen rectangle from the UI dump, what element is actually at the tap point (if the dump shows another element on top, name it), and the lines from `adb logcat` that appeared around the tap (any `chromium` / console / `AlloShell` / `AlloGuard` lines). Then say how many taps you tried and how you waited.
 - **Back is pressed after the Share panel and you land on Home.** Say whether the share screen you saw was the Android SYSTEM share sheet or the Allo in-app panel, and WHEN you pressed Back: right after tapping Copy link (toast still showing), or after the panel had already closed. Also say which store you were on and whether the cart still held its item.
 
+## Two states of the consent banner (HQ 12/4) - use these words in every report
+
+- **EXPANDED state**: the explanation sentence (for example 「Google Analytics を使って…」, "We use Google Analytics...") is visible and two LARGE buttons sit one above the other (or below the sentence).
+- **FOLDED state**: ONE line of title (for example 「訪問統計の選択」) with two SMALL buttons beside it. It still has two buttons, but it is the folded bar, not the expanded one.
+- Do NOT call both of them "the two-button banner". Name the state every time: "expanded" if you can read the explanation sentence, "folded" if it is the one-line bar.
+- Rule: expanded is allowed only on the first page of a first visit. On any page you open afterwards the banner must be folded. If the explanation sentence is visible on a page you opened later, that is a defect: report it as a bug, say on which page and screen number, and attach the screenshot number.
+
 ## Never submit anything
 
 - Do not press these final buttons: ko `주문하기`, `등록`, `신청하기`; zh-TW `送出訂單`, `送出`, `申請`; zh-CN `提交订单`, `提交`, `申请`; en `Place order`, `Post review`, `Apply`; ja `注文する`, `送信`, `申込`; vi `Gửi đơn hàng`, `Đăng`, `Đăng ký`.
@@ -67,7 +74,7 @@ Check only the items that fit your persona language and budget; say NOT CHECKED 
 - Two Kyochon stores (Sinjurye, Yongho 2) both showing the same number of menu items, when the shop names and addresses differ.
 - The Dayripple diary promo card in the home footer.
 - The Omsse place card naming `한국업사이클센터`.
-- On first open of a page (before scrolling about 80 px or about 6 seconds), the analytics consent bar shows in its first two-button stage and may cover the lower part of a card (for example the menu card). Do not report that as a defect; report only if it stays expanded after the fold time or after scrolling.
+- On the first page of a FIRST visit (before scrolling about 80 px or about 6 seconds), the analytics consent banner is in its EXPANDED state and may cover the lower part of a card (for example the menu card). That is expected. It is NOT expected on any page opened afterwards (see "Two states of the consent banner").
 
 ## If adding to the cart leaves the store page (11/29)
 If tapping an add-to-cart button opens any other screen (role choice, login, another page), write ONE line in the report: store name, the exact text on the button you tapped, the screen number before and after, and the address or page title shown after the tap if it is visible. Then press Back once and try the same button a second time, and say whether the result was the same.
@@ -113,7 +120,7 @@ If tapping an add-to-cart button opens any other screen (role choice, login, ano
 36. (zh-TW persona; others NOT CHECKED; same note) A visit-type shop (for example Omsse or Git-tteul): the title shown WHILE the page is loading reads 「項目與費用」. If the page had already loaded at your first screenshot, NOT CHECKED.
 
 ## Fix verification (12/3, builds #775, #776, #777) — add to the "Fix verification" section, FIXED / NOT FIXED / NOT CHECKED, one line each (items 35 and 36 above also stay in force)
-37. (all personas) Analytics consent banner while scrolling (#775): scroll a Home list or a store page down and up. The banner should slide out of the screen while you scroll and show only when you are at the very bottom of the page. Then open another page (another shop, then Home): the banner must NOT open expanded again on the new page. Write what you saw for both.
+37. (all personas) Analytics consent banner on new pages (#775, HQ rule 12/4): the banner may show in its EXPANDED state only on the very first page of a first visit; every page you open AFTER that (another shop, Home again, Community) must show it FOLDED (or hidden while scrolling). Also scroll Home or a store page down and up: it slides out while you scroll and shows only at the very bottom. Judge it with the two states defined in "Two states of the consent banner" above: if the explanation sentence is visible on a NEW page, say NOT FIXED and attach the screenshot number; a one-line bar with two small buttons is FIXED. Write what you saw on each new page you opened.
 38. (all personas) Docked consent banner and the floating consult button (#776): when the banner is visible, do the banner and the consult button overlap each other? Say yes or no and on which screen. Also check that the banner buttons are visible above the bottom tab bar (not hidden under it).
 39. (all personas; only if reachable from inside the app) Open a shop guide link of the form /ops/guide/<shop> with NO "/o" at the end: it must open that shop's store page. The shell cannot open addresses from adb or an address bar, so write NOT CHECKED unless a link inside the app leads there.
 
