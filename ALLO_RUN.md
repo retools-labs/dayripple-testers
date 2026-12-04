@@ -27,3 +27,14 @@ gh workflow run agent-testers.yml -R retools-labs/dayripple-testers -f source_re
 ```
 
 되돌리기: `allo-shell/app/src/main/assets/control.html`·`briefs/allo_control.md`를 삭제하고, 이 문서의 대조 실험 절과 껍데기의 `control.html` 예외 두 곳(`MainActivity`·`RequestGuard`)을 삭제합니다.
+
+
+## 동의 바 위치 진단용 실행 (#824, 12/4)
+
+시작 주소 끝에 `?atl_debug=consent` 를 붙여 빌드하면 화면 맨 위에 초록 숫자 상자가 뜹니다(시험 폰은 주소를 직접 못 바꾸므로 빌드 때 넣습니다).
+
+```sh
+gh workflow run agent-testers.yml -R retools-labs/dayripple-testers -f source_repo=retools-labs/dayripple-testers -f ref=main -f app_dir=allo-shell -f app_id=kr.retools.alloshell -f framework=native -f android_build="chmod +x gradlew && ./gradlew assembleDebug --build-cache -PalloUrl=https://allthatlocal.com/?atl_debug=consent" -f apk_path=app/build/outputs/apk/debug/app-debug.apk -f android_personas=allo-zhtw,allo-ja,allo-zhcn,allo-en,allo-vi -f brief=briefs/allo.md -f model=haiku
+```
+
+초록 상자가 이동한 새 페이지에서도 남는지는 DEV-ATL 구현에 달려 있어 확인 필요합니다(안 남으면 홈 첫 화면 캡처만 가능).
