@@ -34,7 +34,9 @@ gh workflow run agent-testers.yml -R retools-labs/dayripple-testers -f source_re
 시작 주소 끝에 `?atl_debug=consent` 를 붙여 빌드하면 화면 맨 위에 초록 숫자 상자가 뜹니다(시험 폰은 주소를 직접 못 바꾸므로 빌드 때 넣습니다).
 
 ```sh
-gh workflow run agent-testers.yml -R retools-labs/dayripple-testers -f source_repo=retools-labs/dayripple-testers -f ref=main -f app_dir=allo-shell -f app_id=kr.retools.alloshell -f framework=native -f android_build="chmod +x gradlew && ./gradlew assembleDebug --build-cache -PalloUrl=https://allthatlocal.com/?atl_debug=consent" -f apk_path=app/build/outputs/apk/debug/app-debug.apk -f android_personas=allo-zhtw,allo-ja,allo-zhcn,allo-en,allo-vi -f brief=briefs/allo.md -f model=haiku
+gh workflow run agent-testers.yml -R retools-labs/dayripple-testers -f source_repo=retools-labs/dayripple-testers -f ref=main -f app_dir=allo-shell -f app_id=kr.retools.alloshell -f framework=native -f android_build="chmod +x gradlew && ./gradlew assembleDebug --build-cache -PalloUrl='https://allthatlocal.com/?atl_debug=consent&internal=1&src=tst'" -f apk_path=app/build/outputs/apk/debug/app-debug.apk -f android_personas=allo-zhtw,allo-ja,allo-zhcn,allo-en,allo-vi -f brief=briefs/allo.md -f model=haiku
 ```
+
+시험 방문 표시(12/6 HQ): 기본 시작 주소는 `https://allthatlocal.com/?internal=1&src=tst` 입니다(`allo-shell/app/build.gradle`). `-PalloUrl` 로 주소를 바꿀 때도 끝에 `internal=1&src=tst` 를 붙입니다(`?` 가 이미 있으면 `&` 로 이어 붙임). 위 `&` 가 셸에서 갈라지지 않게 주소를 작은따옴표로 감쌉니다.
 
 초록 상자가 이동한 새 페이지에서도 남는지는 DEV-ATL 구현에 달려 있어 확인 필요합니다(안 남으면 홈 첫 화면 캡처만 가능).

@@ -1,6 +1,6 @@
 apply plugin: 'com.android.application'
 
-def alloUrl = (project.findProperty('alloUrl') ?: 'https://allthatlocal.com/').toString()
+def alloUrl = (project.findProperty('alloUrl') ?: 'https://allthatlocal.com/?internal=1&src=tst').toString()
 
 android {
     namespace 'kr.retools.alloshell'

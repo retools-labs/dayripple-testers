@@ -25,6 +25,10 @@ Allo Shell contains **All.Lo**, a web service for travellers to find and order f
 - Do NOT call both of them "the two-button banner". Name the state every time: "expanded" if you can read the explanation sentence, "folded" if it is the one-line bar.
 - Rule: expanded is allowed only on the first page of a first visit. On any page you open afterwards the banner must be folded. If the explanation sentence is visible on a page you opened later, that is a defect: report it as a bug, say on which page and screen number, and attach the screenshot number.
 
+## Test-visit marker (HQ 12/6)
+
+- The test app opens the live site with `?internal=1&src=tst` at the end of its first address, so test visits are not counted as visitors. Do not try to remove it. Any address you open yourself (only if a link inside the app leads there) must keep `?internal=1&src=tst` at the end, or `&internal=1&src=tst` if the address already has a `?`. If you see a visitor-count or analytics notice that changes because of this marker, report it.
+
 ## Never submit anything
 
 - Do not press these final buttons: ko `주문하기`, `등록`, `신청하기`; zh-TW `送出訂單`, `送出`, `申請`; zh-CN `提交订单`, `提交`, `申请`; en `Place order`, `Post review`, `Apply`; ja `注文する`, `送信`, `申込`; vi `Gửi đơn hàng`, `Đăng`, `Đăng ký`.
