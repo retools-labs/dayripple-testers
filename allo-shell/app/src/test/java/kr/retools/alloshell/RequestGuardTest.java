@@ -18,6 +18,11 @@ public class RequestGuardTest {
         assertTrue(RequestGuard.isBlocked("POST", "https://allthatlocal.com/api/orders"));
         assertFalse(RequestGuard.isBlocked("POST",
                 "https://allthatlocal.com/api/guide/delivery-quote"));
+        assertFalse(RequestGuard.isBlocked("POST",
+                "https://allthatlocal.com/ops/api/guide/delivery-quote"));
+        assertFalse(RequestGuard.isBlocked("POST", "https://allthatlocal.com/ops/api/trip/plan"));
+        assertTrue(RequestGuard.isBlocked("POST", "https://allthatlocal.com/ops/api/trip/event"));
+        assertTrue(RequestGuard.isBlocked("POST", "https://allthatlocal.com/ops/api/orders"));
         assertTrue(RequestGuard.isBlocked("PUT",
                 "https://shop.allthatlocal.com/api/guide/delivery-quote"));
     }

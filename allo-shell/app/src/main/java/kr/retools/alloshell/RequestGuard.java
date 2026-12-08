@@ -2,9 +2,20 @@ package kr.retools.alloshell;
 
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Locale;
+import java.util.Set;
 
 public final class RequestGuard {
+    // POST endpoints that only compute and return data (no order, booking, post or account change).
+    // The live site serves everything under /ops, so both the old and the /ops paths are listed.
+    // To undo, remove a path here: the shell then answers 403 for it again.
+    private static final Set<String> READ_ONLY_POSTS = new HashSet<>(Arrays.asList(
+            "/api/guide/delivery-quote",
+            "/ops/api/guide/delivery-quote",
+            "/ops/api/trip/plan"));
+
     private RequestGuard() {
     }
 
@@ -44,7 +55,6 @@ public final class RequestGuard {
             return false;
         }
 
-        return !(normalizedMethod.equals("POST")
-                && "/api/guide/delivery-quote".equals(uri.getPath()));
+        return !(normalizedMethod.equals("POST") && READ_ONLY_POSTS.contains(uri.getPath()));
     }
 }
