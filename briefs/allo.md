@@ -164,6 +164,11 @@ The run may have been built with the diagnostic address `...?atl_debug=consent`.
 - The Home trip card's main button opens the planner form (/trip/plan); the small link under it opens the 5-question survey. Both entries are intended.
 - An Instagram page that shows "Page couldn't load" inside this test shell: the emulator WebView is logged out and Instagram often refuses it. Note it in one line (minor), not as major. A real defect is only a broken icon, a wrong address, or the link opening inside the store page itself.
 - Pressing Back TWICE goes back two pages. Only report Back if ONE press lands somewhere other than the previous page.
+- The taxi-driver screen keeps its Korean lines (for example 「이 주소로 가 주세요」): they are for the driver to read.
+- A copied trip or store link without internal=1&src=tst is the public address, as intended.
+- 「Lo 推荐 / All 推荐」 style labels on the plan are the two mascots (All = places only locals know, Lo = popular picks that never fail), not an inconsistency.
+- On the plan, a public tourism place may show 「Korean name（category）」 such as 「초함（美食）」 when no translation exists (12/9). Report it only if a place shows Korean with NOTHING after it, or a wrong meaning.
+- In the Vietnamese UI, region names like 「부산 (Busan)」 are intended: Vietnamese writes Korean cities in romanised form.
 
 ## Trip survey flow (12/8, store-ops #883, HQ request) — from the first run after the Home entry was switched on (12/8 19:00). Add to the "Fix verification" section, FIXED / NOT FIXED / NOT CHECKED, one line each. Make time for these even if over budget.
 
