@@ -169,6 +169,7 @@ The run may have been built with the diagnostic address `...?atl_debug=consent`.
 - 「Lo 推荐 / All 推荐」 style labels on the plan are the two mascots (All = places only locals know, Lo = popular picks that never fail), not an inconsistency.
 - On the plan, a public tourism place may show 「Korean name（category）」 such as 「초함（美食）」 when no translation exists (12/9). Report it only if a place shows Korean with NOTHING after it, or a wrong meaning.
 - In the Vietnamese UI, region names like 「부산 (Busan)」 are intended: Vietnamese writes Korean cities in romanised form.
+- Menu rows shown as 「meaning（Korean original）」, for example 「Red bean walnut pastry (팥 호두과자)」, are the house style for menus (12/11). Do not report them.
 - HQ decision 12/9: a plan place shown as 「Korean name（category only）」, for example 「초함（美食）」 or 「초읍돼지갈비（グルメ）」, is NOT a defect. Do not report it.
 - Still report, as its own line: Korean text INSIDE a meaning bracket, for example 「피엔스튜디오 부산서면점（부산 서면的摄影工作室）」 or "Photo studio in 부산 서면" (a fix is coming in the 12/9 19:00 and 23:00 batches). Quote it exactly with the screenshot number.
 
@@ -194,7 +195,7 @@ Route (do it once, in your persona language): Home → the trip entry card (a ca
 
 ## Fix verification (12/10 evening, store-ops #904, HQ request) — add to the "Fix verification" section, FIXED / NOT FIXED / NOT CHECKED, one line each. Make time for these even if over budget.
 61. (zh-CN persona; others repeat if time allows) Language kept after the map: on the Kyochon store page switch the language to English, tap 「View map」, choose 「Stay on web」, then press system Back ONCE. Expected: the store page is still in English. Screenshot before the map and after Back. Do it twice.
-62. (all personas) Hardang 수영역점 menu brackets: open the store page and read the first five menu rows. Expected: each row shows the Korean name ONCE with one meaning bracket in your language; NO second bracket that repeats Korean (wrong: 「팥 쌀호두과자（…10個）（팥 쌀호두과자・단팥・10개）」), and no Korean inside the meaning bracket. Quote two rows exactly.
+62. (all personas) Hardang 수영역점 menu brackets: open the store page and read the first five menu rows. Expected: each row is 「meaning in your language（Korean original）」 with ONE bracket, for example 「あん入り米くるみ菓子（팥 쌀호두과자）・10個」. That is the house style for MENU rows (HQ 12/11) and NOT a defect. Report only a SECOND bracket that repeats the Korean, or a row with Korean and no meaning at all. Quote two rows exactly.
 63. (all personas) Store page while loading: open 민화리 (Minhwari) or 하르당 동래역점 and screenshot within 1 second of the tap. Expected: a visible "preparing" line in your language right under the photo, and no tall empty black band between the photo and the info card. Write the rough height of any blank band.
 64. (vi persona; others if time allows) Consent bar width: scroll Home to the very bottom (footer) and the Community list to its end, with the folded bar showing. Expected: the bar is as wide as the content column on both. Screenshot both.
 65. (en persona) Trip plan pinned header: open a plan, scroll until 「Busan · Day trip / Change options」 sticks at the top, tap 「Change options」 there once. Expected: the change panel opens on the first tap. Also on the Omsse store page read the photo credit under the photos. Expected: the shop name has an English meaning, not 「provided by 옴쎄」 alone. Quote it.
