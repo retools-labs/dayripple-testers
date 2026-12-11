@@ -75,9 +75,10 @@ if not found:
 if extra:
     time.sleep(extra)
     found = find_button() or found
-label, x, y, box = found
 url_before = page_url()
 shot(out / f"r{rnd}_before.png")
+found = find_button() or found  # the bar folds by itself: aim at where the button is now
+label, x, y, box = found
 adb("shell", "input", "tap", str(x), str(y))
 tapped = time.time() - start
 time.sleep(4)
