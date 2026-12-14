@@ -29,7 +29,7 @@ Allo Shell contains **All.Lo**, a web service for travellers to find and order f
 
 ## Test-visit marker (HQ 12/6)
 
-- The test app opens the live site with `?internal=1&src=tst` at the end of its first address, so test visits are not counted as visitors. Do not try to remove it. Any address you open yourself (only if a link inside the app leads there) must keep `?internal=1&src=tst` at the end, or `&internal=1&src=tst` if the address already has a `?`. If you see a visitor-count or analytics notice that changes because of this marker, report it.
+- The test app opens the live site with `?internal=1&src=tst` at the end of its first address, so test visits are not counted as visitors. Do not try to remove it. Any address you open yourself (only if a link inside the app leads there) must keep `?internal=1&src=tst` at the end, or `&internal=1&src=tst` if the address already has a `?`. If you see a visitor-count or analytics notice that changes because of this marker, report it. (12/15, HQ: from 12/15 15:00 the shop owner screen counts foreign visitors and 「save」 presses; unmarked visits and saves would be mixed into those numbers.) So: keep ALL browsing, and every press of a 「Save」 / bookmark / heart button, inside the app's own page that was opened from the marked start address (the same tab / the same app session); never open the live site or any Allo address in another browser or app, and never use a copied Allo link without the marker. If you reach an Allo address that clearly lacks the marker (a page opened by a link that you typed or copied), add `?internal=1&src=tst` (or `&internal=1&src=tst` after an existing `?`) before using it and write that you did.
 
 ## Never submit anything
 
