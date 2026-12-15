@@ -4,10 +4,10 @@ Read `AGENT_BRIEF.md` first: its tools, rules, budget and report format all appl
 This file adds the checks for this round. Do the numbered checks FIRST (in order), then
 the persona's goal from `personas.json` with the remaining budget (about 40 actions in all).
 
-This build has code shrinking (R8) turned on for the first time. R8 can silently remove code
-that is only reached by reflection, so a button may look normal and do NOTHING. Treat any
-"tap had no effect", white screen, or app closing to the launcher as MAJOR, and write which
-button and which screen.
+This build is the first one with ALL FOUR app languages switched on (Korean, English, Traditional
+Chinese, Japanese). The app should follow the phone's language on first launch. Treat any Korean
+text on a screen of a non-Korean persona, a white/error screen (especially on the settings tab),
+"tap had no effect", or the app closing to the launcher as MAJOR, and write which button and screen.
 
 ## Checks (write a line for each in the report, with screenshot numbers)
 
@@ -33,10 +33,19 @@ button and which screen.
 7. **Relaunch.** At the end: `adb shell am force-stop <package>` then
    `adb shell monkey -p <package> -c android.intent.category.LAUNCHER 1`. Expected: your
    to-dos and diary are still there.
-8. **Language leftovers** (non-Korean personas only): any Korean text on a screen in your
+8. **First launch language and flash.** On the very first launch after install, take a screenshot
+   as early as you can (right after the app opens) and another 3 seconds later. Expected: the
+   screens are in the phone's language from the first visible frame. Write the language of each
+   screenshot; if the FIRST one shows Korean text on a non-Korean persona, quote it (this is the
+   known "Korean flash").
+9. **Language list.** In settings the language choice should list: automatic, 한국어, English,
+   繁體中文, 日本語. Write the list as you see it. Choose a DIFFERENT language, check the settings
+   and the home tab change, force-stop and relaunch (check 7): the chosen language must still be
+   active. Then set it back to automatic.
+10. **Language leftovers** (non-Korean personas only, all 5 tabs): any Korean text on a screen in your
    language? Quote it exactly with the screenshot number.
 
 ## Not defects (do not report)
 - The app stays in a light paper look even when the phone is in dark mode (product decision).
-- No ads are shown (ads are switched off remotely).
+- No ads are shown (ads are switched off in this build).
 - Payment cannot complete on an emulator.
