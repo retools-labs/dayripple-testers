@@ -100,6 +100,7 @@ jobs:
         with:
           repository: ${{ inputs.source_repo }}
           ref: ${{ inputs.ref }}
+          ssh-key: ${{ inputs.source_repo != github.repository && secrets.SOURCE_REPO_SSH_KEY || '' }}
           token: ${{ (inputs.source_repo == github.repository && github.token) || secrets.SOURCE_REPO_TOKEN || github.token }}   # own repo: built-in token (expired SOURCE_REPO_TOKEN broke it 12/1); the secret only for a private app repo
           path: src
           persist-credentials: false
@@ -146,6 +147,7 @@ jobs:
         with:
           repository: ${{ inputs.source_repo }}
           ref: ${{ inputs.ref }}
+          ssh-key: ${{ inputs.source_repo != github.repository && secrets.SOURCE_REPO_SSH_KEY || '' }}
           token: ${{ (inputs.source_repo == github.repository && github.token) || secrets.SOURCE_REPO_TOKEN || github.token }}   # own repo: built-in token (expired SOURCE_REPO_TOKEN broke it 12/1); the secret only for a private app repo
           path: src
           persist-credentials: false
