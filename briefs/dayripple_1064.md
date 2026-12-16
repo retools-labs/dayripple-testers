@@ -2,7 +2,7 @@
 
 Read `AGENT_BRIEF.md` first: its tools, rules, budget and report format all apply.
 This file adds the checks for this round. Do the numbered checks FIRST (in order), then
-the persona's goal from `personas.json` with the remaining budget (about 40 actions in all).
+the persona's goal from `personas.json` with the remaining budget (about 40 actions in all; STOP at 45 and write the report: this run is paid per action).
 
 This build is the first one with ALL FOUR app languages switched on (Korean, English, Traditional
 Chinese, Japanese). The app should follow the phone's language on first launch. Treat any Korean
@@ -44,6 +44,20 @@ text on a screen of a non-Korean persona, a white/error screen (especially on th
    active. Then set it back to automatic.
 10. **Language leftovers** (non-Korean personas only, all 5 tabs): any Korean text on a screen in your
    language? Quote it exactly with the screenshot number.
+
+11. **Third to-do draw chip (regression check).** Add 3 to-dos. Check the first two. The third row shows a
+   small draw chip. Tap the third CIRCLE once: expected = the row is checked AND the draw screen
+   appears exactly once. Close it. Un-check the third row, check it again: expected = NO second draw.
+   (If you prefer, test the chip on a second day: tap the CHIP once: same result, and the row's edit/
+   delete sheet must NOT open.) Write: draws on first tap (yes/no), count of draw screens, second draw (yes/no).
+12. **Empty-day flash.** Right after relaunch (check 7) take a screenshot at once and again 3 s later.
+   Expected: no text like "still an empty day" (ko 「아직 비어 있는 하루예요」, ja 「まだ何もない一日です」,
+   en/zh equivalents) while your saved to-dos exist: only a light placeholder, then the list.
+13. **Privacy link.** In settings tap the privacy policy link: expected it opens the page directly.
+   (An emulator Chrome that shows its first-run screen is NOT an app defect: write it as "Chrome first run".)
+14. **Japanese book view** (ja persona only): from the diary/book view, open 「本として見る」: expected a book
+   page, not a blank white screen.
+15. **Add sheet vs tab bar.** Open the add-to-do sheet: its buttons must not be hidden behind the bottom tab bar.
 
 ## Not defects (do not report)
 - The app stays in a light paper look even when the phone is in dark mode (product decision).
